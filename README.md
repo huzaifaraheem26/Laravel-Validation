@@ -113,7 +113,7 @@ resources/views/
 
 ## 🚀 Installation  
 
-git clone https://github.com/YOUR_USERNAME/laravel-validation-system.git  
+git clone https://github.com/huzaifaraheem26/laravel-validation-system.git  
 cd laravel-validation-system  
 composer install  
 cp .env.example .env  
