@@ -1,183 +1,137 @@
-# ⚡ Laravel Validation Project
+# ⚡ Laravel Validation System
 
-A Laravel project demonstrating **Form Validation**, **File Upload Validation**, and **Events & Broadcasting** — built as part of a university assignment.
-
----
-
-## 🛠️ Built With
-
-- Laravel 13
-- PHP 8.3
-- MySQL
-- Bootstrap 5
+A modern Laravel web application demonstrating secure form validation, file upload handling, and event broadcasting using clean MVC architecture.
 
 ---
 
-## 🚀 Getting Started
+## 🧾 About the Project  
+Laravel Validation System is built to simulate a real-world user registration system where user input is validated, files are securely uploaded, and events are triggered after successful actions.  
 
-### Requirements
-- PHP >= 8.1
-- Composer
-- MySQL
-- Laravel 13
+This project follows Laravel best practices and helps understand how modern applications handle user data securely and efficiently.
 
-### Installation
+---
 
-```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/laravel-validation.git
+## 🎯 Project Objective  
 
-# Go into the project folder
-cd laravel-validation
+- Laravel Form Handling  
+- Server-side Validation (Form Request)  
+- File & Image Upload System  
+- Event & Broadcasting System  
+- Database Integration using MySQL  
+- Clean and Responsive UI  
 
-# Install dependencies
-composer install
+---
 
-# Copy env file
-cp .env.example .env
+## 🛡️ Validation Rules  
 
-# Generate app key
-php artisan key:generate
-```
+### 👤 Name  
+- Required  
+- Minimum: 5 characters  
+- Maximum: 50 characters  
 
-### Database Setup
+### 📧 Email  
+- Required  
+- Must be valid format  
+- Must be unique  
 
-Edit your `.env` file:
+### 🔢 Age  
+- Required  
+- Must be integer  
+- Range: 18 – 100  
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=validation_app
-DB_USERNAME=root
-DB_PASSWORD=
-```
+---
 
-Then run migrations:
+## 🖼️ File Upload System  
 
-```bash
-php artisan migrate
+### 📸 Profile Photo  
+- Required  
+- Formats: JPG, JPEG, PNG, WebP  
+- Max Size: 2MB  
+
+---
+
+## 📁 Storage Configuration  
+
+Files are stored in:
+storage/app/public/photos
+
+Run:
 php artisan storage:link
-php artisan serve
-```
-
-Open in browser: `http://127.0.0.1:8000`
 
 ---
 
-## 📋 Section 1 — Data Validation
+## ⚡ Events & Broadcasting  
 
-All form fields are validated before saving to the database. Validation is handled using a **Form Request Class** (`UserRequest.php`) — keeping rules clean and separate from the controller.
-
-| Field | Rules |
-|-------|-------|
-| `name` | required, min:5, max:50 |
-| `email` | required, valid email, unique |
-| `age` | required, integer, min:18, max:100 |
-
-**How it works:**
-
-```php
-// app/Http/Requests/UserRequest.php
-public function rules(): array
-{
-    return [
-        'name'  => 'required|min:5|max:50',
-        'email' => 'required|email|unique:users,email',
-        'age'   => 'required|integer|min:18|max:100',
-    ];
-}
-```
-
-Error messages are shown dynamically using `@foreach` loop in Blade:
-
-```blade
-@foreach ($errors->all() as $error)
-    <li>{{ $error }}</li>
-@endforeach
-```
-
----
-
-## 🖼️ Section 2 — File / Image Validation
-
-Profile photo upload is validated for **file type** and **file size** before storing.
-
-| Rule | Value |
-|------|-------|
-| Allowed formats | JPG, JPEG, PNG, WebP |
-| Max file size | 2MB (2048 KB) |
-
-> **Why WebP?** WebP images download faster and have smaller file sizes compared to JPG/PNG — making them ideal for web use.
-
-**Validation Rule:**
-
-```php
-'profile_photo' => [
-    'required',
-    'file',
-    'mimes:jpg,jpeg,png,webp',
-    'max:2048',
-],
-```
-
-**Storing the file:**
-
-```php
-$path = $request->file('profile_photo')->store('photos', 'public');
-```
-
-Files are stored in `storage/app/public/photos/` and accessed via `storage/` symlink.
-
----
-
-## ⚡ Events & Broadcasting
-
-A `UserRegistered` event fires automatically when a new user is created.
-
-```php
 event(new UserRegistered($user));
-```
 
-**Broadcasting Channels:**
-
-| Channel Type | Usage |
-|---|---|
-| `new Channel('users')` | Public — anyone can listen |
-| `new PrivateChannel('users.1')` | Private — authenticated users only |
-| `new PresenceChannel('dashboard')` | Presence — shows who is online |
+Channels:
+- Public  
+- Private  
+- Presence  
 
 ---
 
-## 📂 Project Structure
+## 🗄️ Database Structure  
 
-```
-app/
-├── Http/
-│   ├── Controllers/UserController.php
-│   └── Requests/UserRequest.php
-├── Events/UserRegistered.php
-├── Listeners/SendWelcomeNotification.php
-└── Models/User.php
-resources/views/
-├── layouts/app.blade.php
-└── users/
-    ├── create.blade.php
-    ├── edit.blade.php
-    ├── index.blade.php
-    └── upload.blade.php
-```
+Database: validation_app  
+
+Table: users  
+
+- id  
+- name  
+- email  
+- age  
+- profile_photo  
+- created_at  
+- updated_at  
 
 ---
 
-## 🔗 Links
+## 🏗️ Project Structure  
 
-- 🌐 **Live Demo:** [View Project](https://github.com/YOUR_USERNAME/laravel-validation)
-- 💻 **GitHub Repo:** [github.com/YOUR_USERNAME/laravel-validation](https://github.com/YOUR_USERNAME/laravel-validation)
-- 📧 **Contact:** your.email@example.com
+app/  
+├── Http/  
+│   ├── Controllers/UserController.php  
+│   └── Requests/UserRequest.php  
+├── Events/UserRegistered.php  
+├── Models/User.php  
+
+resources/views/  
+├── layouts/app.blade.php  
+└── users/  
 
 ---
 
-## 📄 License
+## 🛠️ Technologies  
 
-This project is open source and available under the [MIT License](LICENSE).
+- Laravel 13  
+- PHP 8.3  
+- MySQL  
+- Bootstrap 5  
+
+---
+
+## 🚀 Installation  
+
+git clone https://github.com/YOUR_USERNAME/laravel-validation-system.git  
+cd laravel-validation-system  
+composer install  
+cp .env.example .env  
+php artisan key:generate  
+php artisan migrate  
+php artisan storage:link  
+php artisan serve  
+
+---
+
+## 🔗 Links  
+
+Live Demo: Add link  
+GitHub Repo: Add link  
+Video: Add link  
+
+---
+
+## 📄 License  
+
+MIT License
