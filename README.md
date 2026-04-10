@@ -1,17 +1,17 @@
-# ⚡ Laravel Validation System
+#  Laravel Validation System
 
 A modern Laravel web application demonstrating secure form validation, file upload handling, and event broadcasting using clean MVC architecture.
 
 ---
 
-## 🧾 About the Project  
+##  About the Project  
 Laravel Validation System is built to simulate a real-world user registration system where user input is validated, files are securely uploaded, and events are triggered after successful actions.  
 
 This project follows Laravel best practices and helps understand how modern applications handle user data securely and efficiently.
 
 ---
 
-## 🎯 Project Objective  
+##  Project Objective  
 
 - Laravel Form Handling  
 - Server-side Validation (Form Request)  
@@ -22,35 +22,35 @@ This project follows Laravel best practices and helps understand how modern appl
 
 ---
 
-## 🛡️ Validation Rules  
+##  Validation Rules  
 
-### 👤 Name  
+###  Name  
 - Required  
 - Minimum: 5 characters  
 - Maximum: 50 characters  
 
-### 📧 Email  
+###  Email  
 - Required  
 - Must be valid format  
 - Must be unique  
 
-### 🔢 Age  
+###  Age  
 - Required  
 - Must be integer  
 - Range: 18 – 100  
 
 ---
 
-## 🖼️ File Upload System  
+##  File Upload System  
 
-### 📸 Profile Photo  
+###  Profile Photo  
 - Required  
 - Formats: JPG, JPEG, PNG, WebP  
 - Max Size: 2MB  
 
 ---
 
-## 📁 Storage Configuration  
+##  Storage Configuration  
 
 Files are stored in:
 storage/app/public/photos
@@ -60,7 +60,7 @@ php artisan storage:link
 
 ---
 
-## ⚡ Events & Broadcasting  
+##  Events & Broadcasting  
 
 event(new UserRegistered($user));
 
@@ -71,7 +71,7 @@ Channels:
 
 ---
 
-## 🗄️ Database Structure  
+##  Database Structure  
 
 Database: validation_app  
 
@@ -87,7 +87,7 @@ Table: users
 
 ---
 
-## 🏗️ Project Structure  
+##  Project Structure  
 
 app/  
 ├── Http/  
@@ -102,7 +102,7 @@ resources/views/
 
 ---
 
-## 🛠️ Technologies  
+##  Technologies  
 
 - Laravel 13  
 - PHP 8.3  
@@ -111,9 +111,9 @@ resources/views/
 
 ---
 
-## 🚀 Installation  
+##  Installation  
 
-git clone https://github.com/huzaifaraheem26/laravel-validation-system.git  
+git clone https://github.com/huzaifaraheem26/Laravel-Validation.git  
 cd laravel-validation-system  
 composer install  
 cp .env.example .env  
@@ -124,14 +124,16 @@ php artisan serve
 
 ---
 
-## 🔗 Links  
+##  Links  
 
-Live Demo: Add link  
-GitHub Repo: Add link  
-Video: Add link  
+Data Validation Demo : https://drive.google.com/file/d/1yKhOu8uFqK9lagImoyNtl5LQkfOBp9CO/view?usp=sharing
+
+GitHub Repo: https://github.com/huzaifaraheem26/Laravel-Validation.git   
+
+File Upload Validation Demo : https://drive.google.com/file/d/1r6AfQ5jKctv9ZRA2RUHjLHu2IIt2oF4Y/view?usp=sharing
 
 ---
 
-## 📄 License  
+##  License  
 
 MIT License
