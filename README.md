@@ -4,7 +4,7 @@ A modern Laravel web application demonstrating secure form validation, file uplo
 
 ---
 
-##  About the Project  a
+##  About the Project 
 Laravel Validation System is built to simulate a real-world user registration system where user input is validated, files are securely uploaded, and events are triggered after successful actions.  
 
 This project follows Laravel best practices and helps understand how modern applications handle user data securely and efficiently.
